@@ -44,9 +44,16 @@ def save_reaction(state: History,
                   reaction_name: str,
                   reactant: str,
                   product: str) -> Page:
-
-    reactant = float(reactant)
-    product = float(product)
+    try:
+        reactant_values = [
+            float(value.strip())
+            for value in str(reactant).split(",")
+        ]
+        product_value = float(str(product).strip())
+    except ValueError:
+        raise ValueError(
+            "Reactant must be comma-separated numbers and product must be a number"
+        )
 
     kc = calculate_kc(reactant, product)
 
